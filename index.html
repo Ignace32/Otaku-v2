@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I-GENIUS - Blog Manga</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            background-color: #1e1e1e;
+            color: #fff;
+        }
+        header {
+            background-color: #2e2e2e;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav a {
+            color: #fff;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #f0a500;
+        }
+        main {
+            padding: 20px;
+        }
+        .articles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .article {
+            background-color: #2e2e2e;
+            padding: 15px;
+            border-radius: 10px;
+            transition: transform 0.2s;
+        }
+        .article:hover {
+            transform: scale(1.05);
+        }
+        .article img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+        .article h2 {
+            margin-top: 10px;
+        }
+        .article p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #2e2e2e;
+        }
+        .dark-mode {
+            background-color: #121212;
+            color: #fff;
+        }
+        .toggle-dark {
+            cursor: pointer;
+        }
+        .search-bar {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .search-bar input {
+            padding: 8px;
+            width: 300px;
+            border-radius: 5px;
+            border: none;
+        }
+        .lire-plus {
+            background-color: #f0a500;
+            color: #1e1e1e;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        .lire-plus:hover {
+            background-color: #ffcd38;
+        }
+        .like-btn {
+            background: none;
+            border: none;
+            color: #f0a500;
+            font-size: 22px;
+            cursor: pointer;
+            margin-left: 10px;
+            vertical-align: middle;
+            transition: color 0.2s;
+        }
+        .like-btn.liked {
+            color: #ff3b3b;
+        }
+        .like-count {
+            font-size: 14px;
+            margin-left: 5px;
+            color: #fff;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>I-GENIUS</h1>
+    <nav>
+        <a href="#">Accueil</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+<main>
+    <div class="search-bar">
+        <input type="text" id="search" placeholder="Rechercher un article...">
+    </div>
+    <section class="articles" id="blog">
+        <!-- Les articles seront ajoutés via JS -->
+    </section>
+</main>
+<footer>
+    <p>&copy; 2025 I-GENIUS. Tous droits réservés.</p>
+</footer>
+<script>
+    const articles = [
+        { title: 'Naruto', img: 'https://upload.wikimedia.org/wikipedia/en/9/94/NarutoCoverTankobon1.jpg', summary: 'Suivez les aventures de Naruto Uzumaki, un jeune ninja qui rêve de devenir Hokage.' },
+        { title: 'One Piece', img: 'https://upload.wikimedia.org/wikipedia/en/6/65/One_Piece_Logo.png', summary: 'Luffy et son équipage partent à la recherche du légendaire trésor One Piece.' },
+        { title: 'Attack on Titan', img: 'ab.jpg', summary: 'Dans un monde où l’humanité est menacée par les Titans, Eren et ses amis luttent pour survivre.' },
+        { title: 'Demon Slayer', img: 'https://upload.wikimedia.org/wikipedia/en/f/fb/Demon_Slayer_manga_cover.jpg', summary: 'Tanjiro et sa sœur Nezuko affrontent des démons dans un Japon féodal fantastique.' },
+        { title: 'My Hero Academia', img: 'https://upload.wikimedia.org/wikipedia/en/4/4f/My_Hero_Academia_Volume_1.jpg', summary: 'Dans un monde de super-héros, Izuku Midoriya rêve de devenir le plus grand héros.' },
+        { title: 'Death Note', img: 'https://upload.wikimedia.org/wikipedia/en/6/6f/Death_Note_manga_cover.jpg', summary: 'Light Yagami découvre un carnet qui tue ceux dont le nom est écrit à l’intérieur.' },
+        { title: 'Dragon Ball', img: 'https://upload.wikimedia.org/wikipedia/en/2/20/Dragon_Ball_vol_1.jpg', summary: 'Suivez les aventures de Goku, de sa jeunesse à ses combats épiques pour protéger la Terre.' },
+        { title: 'Tokyo Revengers', img: 'https://upload.wikimedia.org/wikipedia/en/f/f1/Tokyo_Revengers_manga.jpg', summary: 'Takemichi voyage dans le temps pour sauver ses amis et changer le destin de son gang.' },
+        { title: 'Jujutsu Kaisen', img: 'https://upload.wikimedia.org/wikipedia/en/1/1d/Jujutsu_Kaisen_volume_1.jpg', summary: 'Yuji Itadori rejoint une école d’exorcistes pour combattre les malédictions.' },
+        { title: 'Black Clover', img: 'https://upload.wikimedia.org/wikipedia/en/3/3f/Black_Clover_manga_cover.jpg', summary: 'Asta rêve de devenir l’Empereur Mage malgré son absence de pouvoir magique.' }
+    ];
+
+    const articlesContainer = document.getElementById('blog');
+
+    function displayArticles(list) {
+        articlesContainer.innerHTML = '';
+        list.forEach((article, idx) => {
+            // Initialisation du compteur de likes
+            if (typeof article.likes === 'undefined') article.likes = 0;
+
+            const articleEl = document.createElement('div');
+            articleEl.className = 'article';
+            articleEl.innerHTML = `
+                <img src="${article.img}" alt="${article.title}">
+                <h2>${article.title}</h2>
+                <p>${article.summary}</p>
+                <button class="lire-plus">Lire plus</button>
+                <button class="like-btn" title="J'aime">&#x1F44D;</button>
+                <span class="like-count">${article.likes}</span>
+                <div class="plus-content" style="display:none;">
+                    <p>Plus d'informations sur "${article.title}" à venir...</p>
+                </div>
+            `;
+            // Bouton Lire plus
+            articleEl.querySelector('.lire-plus').addEventListener('click', function() {
+                const plusContent = articleEl.querySelector('.plus-content');
+                plusContent.style.display = plusContent.style.display === 'none' ? 'block' : 'none';
+            });
+            // Bouton Like
+            const likeBtn = articleEl.querySelector('.like-btn');
+            const likeCount = articleEl.querySelector('.like-count');
+            likeBtn.addEventListener('click', function() {
+                if (!likeBtn.classList.contains('liked')) {
+                    article.likes++;
+                    likeBtn.classList.add('liked');
+                } else {
+                    article.likes--;
+                    likeBtn.classList.remove('liked');
+                }
+                likeCount.textContent = article.likes;
+            });
+            articlesContainer.appendChild(articleEl);
+        });
+    }
+
+    displayArticles(articles);
+
+    // Toggle mode sombre
+    const toggleDark = document.querySelector('.toggle-dark');
+    toggleDark.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+    });
+
+    // Barre de recherche
+    const searchInput = document.getElementById('search');
+    searchInput.addEventListener('input', () => {
+        const query = searchInput.value.toLowerCase();
+        const filtered = articles.filter(article => article.title.toLowerCase().includes(query) || article.summary.toLowerCase().includes(query));
+        displayArticles(filtered);
+    });
+</script>
+</body>
+</html>
